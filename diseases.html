@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DermaLy — Disease Classes</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --teal-1: #0d9488;
+      --teal-2: #14b8a6;
+      --teal-3: #2dd4bf;
+      --teal-4: #99f6e4;
+      --teal-5: #ccfbf1;
+      --teal-6: #f0fdfa;
+      --cyan: #06b6d4;
+      --grad: linear-gradient(135deg, #0d9488, #2dd4bf);
+      --grad-h: linear-gradient(135deg, #0f766e, #14b8a6);
+      --bg: #f8fffe;
+      --surface: #fff;
+      --border: #e0f5f2;
+      --border-m: #b2e8e2;
+      --text: #0f3d38;
+      --sub: #5f8b86;
+      --muted: #9dbfbb;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --sans: 'Nunito', sans-serif;
+      --serif: 'Playfair Display', serif;
+      --r: 14px;
+      --r-sm: 8px;
+      --shadow: 0 2px 16px rgba(13, 148, 136, .10);
+      --shadow-lg: 0 8px 40px rgba(13, 148, 136, .18);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      min-height: 100vh
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 320px;
+      z-index: 0;
+      background: linear-gradient(180deg, #e8fdf9, transparent);
+      pointer-events: none
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px rgba(13, 148, 136, .07)
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 0 32px
+    }
+
+    .logo-img {
+      height: 42px;
+      width: auto;
+      object-fit: contain
+    }
+
+    .header-spacer {
+      flex: 1
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: var(--r-sm);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      text-decoration: none;
+      transition: all .18s;
+      border: 1px solid transparent;
+    }
+
+    .nav-link:hover {
+      background: var(--teal-6);
+      color: var(--teal-1);
+      border-color: var(--border)
+    }
+
+    .nav-link.active {
+      background: var(--grad);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(13, 148, 136, .25)
+    }
+
+    /* PAGE */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 80px
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 52px 0 44px;
+      animation: fadeup .6s ease
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal-1);
+      background: var(--teal-6);
+      border: 1px solid var(--teal-4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.5vw, 50px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 14px
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    .hero p {
+      color: var(--sub);
+      font-size: 15px;
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.8
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      animation: fadeup .6s .1s ease both
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border-m);
+      background: var(--surface);
+      color: var(--sub);
+      transition: all .18s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--teal-2);
+      color: var(--teal-1);
+      background: var(--teal-6)
+    }
+
+    .filter-btn.active {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 12px rgba(13, 148, 136, .28)
+    }
+
+    /* DISEASE GRID */
+    .disease-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    @media(max-width:720px) {
+      .disease-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    /* DISEASE CARD */
+    .dc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: all .22s ease;
+      cursor: pointer;
+      animation: fadeup .5s ease both;
+    }
+
+    .dc:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--teal-3)
+    }
+
+    .dc.hidden {
+      display: none
+    }
+
+    .dc-banner {
+      padding: 28px 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dc-emoji {
+      font-size: 42px;
+      margin-bottom: 12px;
+      display: block
+    }
+
+    .dc-risk-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1.5px solid currentColor;
+    }
+
+    .risk-low {
+      color: #0d9488;
+      background: rgba(13, 148, 136, .1)
+    }
+
+    .risk-medium {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, .1)
+    }
+
+    .risk-high {
+      color: #ef4444;
+      background: rgba(239, 68, 68, .12)
+    }
+
+    .dc-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      line-height: 1.2
+    }
+
+    .dc-name-id {
+      font-size: 13px;
+      color: var(--sub);
+      font-style: italic;
+      margin-bottom: 10px
+    }
+
+    .dc-tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .dc-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .6);
+      color: inherit;
+      border: 1px solid rgba(255, 255, 255, .4);
+    }
+
+    .dc-body {
+      padding: 0 28px 24px
+    }
+
+    .dc-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 18px
+    }
+
+    /* TABS */
+    .dc-lang-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      width: fit-content
+    }
+
+    .dc-tab {
+      padding: 6px 14px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      transition: all .15s
+    }
+
+    .dc-tab.active {
+      background: var(--grad);
+      color: #fff
+    }
+
+    .dc-lang-sec {
+      display: none
+    }
+
+    .dc-lang-sec.active {
+      display: block;
+      animation: fadeup .25s ease
+    }
+
+    .dc-section {
+      margin-bottom: 16px
+    }
+
+    .dc-section-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--teal-1);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dc-section-title::before {
+      content: '';
+      width: 3px;
+      height: 12px;
+      background: var(--grad);
+      border-radius: 2px;
+      flex-shrink: 0
+    }
+
+    .dc-overview {
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.75
+    }
+
+    .dc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .dc-list li {
+      font-size: 13px;
+      color: var(--sub);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.6
+    }
+
+    .dc-list.symptom li::before {
+      content: "●";
+      color: var(--teal-2);
+      font-size: 7px;
+      flex-shrink: 0;
+      margin-top: 5px
+    }
+
+    .dc-list.treatment {
+      counter-reset: item
+    }
+
+    .dc-list.treatment li::before {
+      content: counter(item);
+      counter-increment: item;
+      background: var(--grad);
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* EXPAND BTN */
+    .dc-expand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 0 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-1);
+      transition: all .18s;
+    }
+
+    .dc-expand:hover {
+      color: var(--teal-2)
+    }
+
+    .dc-expand-icon {
+      transition: transform .25s
+    }
+
+    .dc-expand.open .dc-expand-icon {
+      transform: rotate(180deg)
+    }
+
+    .dc-detail {
+      display: none;
+      padding-top: 12px
+    }
+
+    .dc-detail.open {
+      display: block;
+      animation: fadeup .25s ease
+    }
+
+    /* SUMMARY ROW */
+    .summary-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      animation: fadeup .6s .2s ease both;
+    }
+
+    .summary-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sub);
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .summary-pill .sp-num {
+      font-size: 22px;
+      font-weight: 800;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent
+    }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      margin-top: 48px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 18px 22px;
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.75;
+      text-align: center;
+      animation: fadeup .6s .5s ease both;
+    }
+
+    @keyframes fadeup {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* COLOR PER CLASS */
+    .dc[data-class="acne"] .dc-banner {
+      background: linear-gradient(135deg, #f0fdf9, #ccfbf1)
+    }
+
+    .dc[data-class="rosacea"] .dc-banner {
+      background: linear-gradient(135deg, #fff1f2, #fce7f3)
+    }
+
+    .dc[data-class="eczema"] .dc-banner {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7)
+    }
+
+    .dc[data-class="keratosis"] .dc-banner {
+      background: linear-gradient(135deg, #f0f9ff, #dbeafe)
+    }
+
+    .dc[data-class="milia"] .dc-banner {
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe)
+    }
+
+    .dc[data-class="carcinoma"] .dc-banner {
+      background: linear-gradient(135deg, #fff5f5, #fee2e2)
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <img
+        src="data:image/png;base64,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BIUgAAAAAAAAAAAAAABRARUARQEFQAAABYABAAAAAAAAAAAAAAAAAAAAAAAAAANgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQACyACAAAAQACgAAAAAAAmgAAAAAUAAAEABYAAAAAAABAAXYAIAAAC6AA0AAAAABtdAAgAAAAAAAAAAAAAAAiyAKgAAAAAAAAAAAAAAAAAAAAsIsAAAAAAAAAAAAAqKgAAACAAAACSAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgASACAAAAAAuwAAAAAAAAAAAAAAAAAAAAAQAAAFAAAAAA0AAAAAAAAAAACKAKgAAAAAAAAAAAAAAAkKAKgAAAAAAAAAAAAAAAAAAAAsIQCgAAAAACKAAAqAAAAAAAACAACCoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAuwANgAAAgAAAAAAAGgAUAAAAAAAE0ACgAAAgAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAoAAAAAAAAAAAAAAAKgAAiCgAIoCAAAKACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIoQLzCUkBUAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAAAABAAAAARUAAXQAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAKABoAAAAADQAAAAAAAJIAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABKwAIAAACoAAAAAAAAAAAAAAAAAAAAAAoRwAAAAAAAAAAAAAAAVAAAAAQAAEVAACAAUAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAQAFgAAADQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJpQBQAEAAAAAAAAAAAAAAAAAAAAAAWAgAAABAUAAAAAAAAAAAFQEAAAAAAEAIABQASQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAsAAAAIoCKigAAAAAAAAAAAAAIAAAEgkgAALAAAAJoADQAGgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAANgAAAAAAAaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgSFAAAAAAAAAAAAAAAAAAAAQAAAAQAABQAQAFgAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABRFgAAAAAABABUAFAAAAEUAAABABJAAAAAAAAUAABETYyAUAAAAADQAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC6AAAA0ABoADQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAAAAAAAAIoCCoAoAIqAAAoCCAAoAIAAAAAAAoJKgIKiCgKAAABsADYAAAAAAAAAGgAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAAAAQFBFAAAAAARSQBEAAAAAUBAAAAAAAAAFABAAAAAAAANgAAAbABdgAAAaAA0Cb1EEUAAAAAAAAAAAADQAAAAAAAAAAALoAE0AC6ABNAAaAAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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"
+        alt="DermaLy" class="logo-img">
+      <div class="header-spacer"></div>
+      <nav>
+        <a href="/" class="nav-link">🔬 Analyze · Analisis</a>
+        <a href="/diseases" class="nav-link active">📚 Disease Guide · Panduan Penyakit</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-tag">📚 Disease Reference Guide · Panduan Referensi Penyakit</div>
+      <h1>6 Facial Skin <em>Disease Classes</em><br>Panduan 6 Kelas Penyakit Kulit</h1>
+      <p>Comprehensive bilingual reference for all six disease classes detected by DermaLy AI — including overview,
+        symptoms, and treatment guidance.<br>
+        <span style="color:var(--teal-1);font-weight:600">Referensi bilingual lengkap untuk 6 kelas penyakit yang
+          dideteksi DermaLy AI.</span>
+      </p>
+    </div>
+
+    <!-- SUMMARY PILLS -->
+    <div class="summary-row">
+      <div class="summary-pill"><span class="sp-num">6</span> Disease Classes · Kelas Penyakit</div>
+      <div class="summary-pill"><span class="sp-num">2</span> Languages · Bahasa</div>
+      <div class="summary-pill"><span class="sp-num">3</span> Risk Levels · Tingkat Risiko</div>
+      <div class="summary-pill"><span class="sp-num">AI</span> Dual Model · ViT + ResNet</div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterCards('all',this)">All · Semua</button>
+      <button class="filter-btn" onclick="filterCards('low',this)">🟢 Low Risk · Risiko Rendah</button>
+      <button class="filter-btn" onclick="filterCards('medium',this)">🟡 Medium Risk · Sedang</button>
+      <button class="filter-btn" onclick="filterCards('high',this)">🔴 High Risk · Tinggi</button>
+    </div>
+
+    <!-- DISEASE GRID -->
+    <div class="disease-grid" id="diseaseGrid">
+
+      <!-- ACNE -->
+      <div class="dc" data-class="acne" data-risk="low" style="animation-delay:.05s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-low">Low Risk · Rendah</span>
+          <span class="dc-emoji">🫱</span>
+          <div class="dc-name">Acne Vulgaris</div>
+          <div class="dc-name-id">Jerawat</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#0d9488">Common · Umum</span>
+            <span class="dc-tag" style="color:#0d9488">Inflammatory · Inflamasi</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'acne','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'acne','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="acne-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">A common skin condition where hair follicles become clogged with oil and dead skin
+                cells, causing whiteheads, blackheads, pimples, or cysts — most often on the face, forehead, chest, and
+                back.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Whiteheads and blackheads on face, forehead, chest, or back</li>
+                  <li>Red tender bumps (papules) or pus-filled pustules</li>
+                  <li>Painful nodules or cysts beneath the skin surface</li>
+                  <li>Oily skin with enlarged, visible pores</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>Use non-comedogenic, oil-free cleansers twice daily</li>
+                  <li>Topical retinoids or benzoyl peroxide (doctor-prescribed)</li>
+                  <li>Avoid touching or popping pimples to prevent scarring</li>
+                  <li>Consult a dermatologist for persistent or severe cases</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="acne-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Kondisi kulit umum di mana folikel rambut tersumbat oleh minyak dan sel kulit mati,
+                menyebabkan komedo, papul, pustul, atau kista — paling sering muncul di wajah, dahi, dada, dan punggung.
+              </p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Komedo putih dan hitam di wajah, dahi, dada, atau punggung</li>
+                  <li>Benjolan merah lunak (papul) atau pustul berisi nanah</li>
+                  <li>Nodul atau kista nyeri di bawah permukaan kulit</li>
+                  <li>Kulit berminyak dengan pori-pori membesar dan terlihat jelas</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>Gunakan pembersih non-komedogenik bebas minyak dua kali sehari</li>
+                  <li>Retinoid topikal atau benzoyl peroxide (sesuai resep dokter)</li>
+                  <li>Hindari menyentuh atau memencet jerawat agar tidak berbekas</li>
+                  <li>Konsultasikan ke dokter kulit untuk kasus parah atau persisten</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROSACEA -->
+      <div class="dc" data-class="rosacea" data-risk="medium" style="animation-delay:.1s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-medium">Medium Risk · Sedang</span>
+          <span class="dc-emoji">🫀</span>
+          <div class="dc-name">Rosacea</div>
+          <div class="dc-name-id">Rosacea</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#d97706">Chronic · Kronis</span>
+            <span class="dc-tag" style="color:#d97706">Vascular · Vaskular</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'rosacea','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'rosacea','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="rosacea-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">A chronic inflammatory skin condition causing persistent facial redness, visible
+                blood vessels, and sometimes acne-like breakouts — primarily on the nose, cheeks, forehead, and chin.
+              </p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Persistent facial redness (erythema) across the central face</li>
+                  <li>Visible broken blood vessels (telangiectasia) on cheeks/nose</li>
+                  <li>Swollen red bumps resembling acne with no blackheads</li>
+                  <li>Eye irritation, dryness, or burning (ocular rosacea)</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>Avoid triggers: UV exposure, alcohol, spicy foods, extreme temperatures</li>
+                  <li>Apply broad-spectrum SPF 30+ sunscreen every day</li>
+                  <li>Topical metronidazole or azelaic acid (doctor-prescribed)</li>
+                  <li>Laser or IPL (Intense Pulsed Light) therapy for advanced cases</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="rosacea-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Kondisi kulit inflamasi kronis yang menyebabkan kemerahan wajah persisten, pembuluh
+                darah terlihat, dan terkadang mirip jerawat — terutama di hidung, pipi, dahi, dan dagu.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Kemerahan wajah persisten (eritema) di bagian tengah wajah</li>
+                  <li>Pembuluh darah pecah terlihat (telangiektasia) di pipi dan hidung</li>
+                  <li>Benjolan merah bengkak menyerupai jerawat tanpa komedo</li>
+                  <li>Iritasi mata, kekeringan, atau sensasi terbakar (rosacea okular)</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>Hindari pemicu: paparan UV, alkohol, makanan pedas, suhu ekstrem</li>
+                  <li>Gunakan tabir surya SPF 30+ broad-spectrum setiap hari</li>
+                  <li>Metronidazol topikal atau asam azelat (resep dokter)</li>
+                  <li>Terapi laser atau IPL (Intense Pulsed Light) untuk kasus lanjut</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ECZEMA -->
+      <div class="dc" data-class="eczema" data-risk="medium" style="animation-delay:.15s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-medium">Medium Risk · Sedang</span>
+          <span class="dc-emoji">🌡️</span>
+          <div class="dc-name">Eczema</div>
+          <div class="dc-name-id">Eksim / Dermatitis Atopik</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#b45309">Chronic · Kronis</span>
+            <span class="dc-tag" style="color:#b45309">Allergic · Alergi</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'eczema','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'eczema','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="eczema-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">A chronic inflammatory skin condition causing intensely itchy, dry, and inflamed
+                patches. Often linked to allergies and asthma, it flares and remits cyclically throughout life.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Intense itching, particularly worse at night</li>
+                  <li>Dry, cracked, or scaly skin patches</li>
+                  <li>Red, inflamed skin that may weep or crust over</li>
+                  <li>Thickened (lichenified) skin from chronic scratching</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>Moisturize with thick creams or ointments at least twice daily</li>
+                  <li>Use mild, fragrance-free soaps and gentle detergents</li>
+                  <li>Topical corticosteroids or calcineurin inhibitors (prescribed)</li>
+                  <li>Identify and strictly avoid personal triggers (allergens, sweat, stress)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="eczema-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Kondisi kulit inflamasi kronis yang menyebabkan rasa gatal hebat, kering, dan kulit
+                meradang. Sering berkaitan dengan alergi dan asma, kambuh dan membaik secara berulang sepanjang hidup.
+              </p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Gatal hebat, khususnya memburuk pada malam hari</li>
+                  <li>Kulit kering, pecah-pecah, atau bersisik</li>
+                  <li>Kulit merah dan meradang yang bisa mengeluarkan cairan atau berkerak</li>
+                  <li>Kulit menebal (likenifikasi) akibat garukan kronis</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>Lembabkan dengan krim atau salep tebal minimal dua kali sehari</li>
+                  <li>Gunakan sabun ringan dan deterjen bebas pewangi</li>
+                  <li>Kortikosteroid topikal atau inhibitor kalsineurin (resep dokter)</li>
+                  <li>Identifikasi dan hindari pemicu pribadi (alergen, keringat, stres)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KERATOSIS -->
+      <div class="dc" data-class="keratosis" data-risk="medium" style="animation-delay:.2s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-medium">Medium Risk · Sedang</span>
+          <span class="dc-emoji">🔵</span>
+          <div class="dc-name">Keratosis</div>
+          <div class="dc-name-id">Keratosis</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#1d4ed8">Benign/Precancerous</span>
+            <span class="dc-tag" style="color:#1d4ed8">Sun-related · Sinar UV</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'keratosis','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'keratosis','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="keratosis-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">A skin growth caused by excess keratin accumulation. Includes seborrheic keratosis
+                (benign, waxy) and actinic keratosis (sun-induced, precancerous). Regular monitoring is important.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Rough, scaly patch on sun-exposed skin areas</li>
+                  <li>Flat to slightly raised lesion — pink, red, or brown</li>
+                  <li>Itching, burning, or tenderness in the affected area</li>
+                  <li>Wart-like, waxy, or "stuck-on" appearance (seborrheic type)</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>Regular dermatology check-ups to monitor for changes</li>
+                  <li>Cryotherapy (liquid nitrogen) for removal</li>
+                  <li>Topical fluorouracil or imiquimod for actinic keratosis</li>
+                  <li>Surgical excision if malignant transformation is suspected</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="keratosis-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Pertumbuhan kulit akibat penumpukan keratin berlebih. Meliputi keratosis seboroik
+                (jinak, seperti lilin) dan keratosis aktinik (akibat sinar matahari, berpotensi prakanker). Pemantauan
+                rutin penting.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Bercak kasar dan bersisik di area kulit terpapar sinar matahari</li>
+                  <li>Lesi datar hingga sedikit menonjol — merah muda, merah, atau coklat</li>
+                  <li>Gatal, rasa terbakar, atau nyeri tekan di area yang terkena</li>
+                  <li>Penampilan seperti kutil, lilin, atau "menempel" (tipe seboroik)</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>Pemeriksaan dermatologi rutin untuk memantau perubahan</li>
+                  <li>Krioterapi (nitrogen cair) untuk pengangkatan lesi</li>
+                  <li>Fluorourasil topikal atau imikuimod untuk keratosis aktinik</li>
+                  <li>Eksisi bedah jika dicurigai transformasi ganas</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MILIA -->
+      <div class="dc" data-class="milia" data-risk="low" style="animation-delay:.25s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-low">Low Risk · Rendah</span>
+          <span class="dc-emoji">🫧</span>
+          <div class="dc-name">Milia</div>
+          <div class="dc-name-id">Milia (Bintik Putih)</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#6d28d9">Benign · Jinak</span>
+            <span class="dc-tag" style="color:#6d28d9">Keratin Cyst · Kista Keratin</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'milia','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'milia','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="milia-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">Small, white dome-shaped cysts (1–2 mm) formed when keratin becomes trapped beneath
+                the skin surface. Harmless and common in both newborns and adults, usually resolving on their own.</p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Tiny white or yellowish dome-shaped bumps (1–2 mm)</li>
+                  <li>Typically appear on cheeks, nose, eyelids, or forehead</li>
+                  <li>No pain, redness, or inflammation surrounding the bumps</li>
+                  <li>Persist for weeks to months without spontaneous resolution</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>Usually resolve naturally within a few weeks to months</li>
+                  <li>Do NOT squeeze or pick — risk of scarring or infection</li>
+                  <li>Gentle exfoliation with retinol (consult doctor first)</li>
+                  <li>Professional extraction by a dermatologist if persistent</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="milia-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Kista kecil berbentuk kubah berwarna putih (1–2 mm) yang terbentuk saat keratin
+                terperangkap di bawah kulit. Tidak berbahaya, umum pada bayi dan orang dewasa, biasanya hilang sendiri.
+              </p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Benjolan kecil berbentuk kubah putih atau kekuningan (1–2 mm)</li>
+                  <li>Umumnya muncul di pipi, hidung, kelopak mata, atau dahi</li>
+                  <li>Tidak ada rasa sakit, kemerahan, atau peradangan di sekitar benjolan</li>
+                  <li>Bertahan berminggu-minggu hingga berbulan-bulan tanpa sembuh sendiri</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>Biasanya hilang secara alami dalam beberapa minggu hingga bulan</li>
+                  <li>JANGAN dipijat atau dicungkil — risiko bekas luka atau infeksi</li>
+                  <li>Eksfoliasi lembut dengan retinol (konsultasi dokter terlebih dahulu)</li>
+                  <li>Ekstraksi profesional oleh dokter kulit jika persisten</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARCINOMA -->
+      <div class="dc" data-class="carcinoma" data-risk="high" style="animation-delay:.3s">
+        <div class="dc-banner">
+          <span class="dc-risk-badge risk-high">High Risk · Tinggi ⚠️</span>
+          <span class="dc-emoji">⚕️</span>
+          <div class="dc-name">Skin Carcinoma</div>
+          <div class="dc-name-id">Karsinoma Kulit (Kanker Kulit)</div>
+          <div class="dc-tag-row">
+            <span class="dc-tag" style="color:#dc2626">Malignant · Ganas</span>
+            <span class="dc-tag" style="color:#dc2626">Urgent · Segera Tangani</span>
+          </div>
+        </div>
+        <div class="dc-body">
+          <div class="dc-divider"></div>
+          <div class="dc-lang-tabs">
+            <button class="dc-tab active" onclick="switchDcLang(this,'carcinoma','en')">🇬🇧 EN</button>
+            <button class="dc-tab" onclick="switchDcLang(this,'carcinoma','id')">🇮🇩 ID</button>
+          </div>
+          <div class="dc-lang-sec active" id="carcinoma-en">
+            <div class="dc-section">
+              <div class="dc-section-title">Overview</div>
+              <p class="dc-overview">A malignant skin cancer originating from skin cells. Includes basal cell carcinoma
+                (most common) and squamous cell carcinoma. <strong style="color:#dc2626">Requires immediate medical
+                  attention — do not delay.</strong></p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Show Symptoms & Treatment</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Symptoms</div>
+                <ul class="dc-list symptom">
+                  <li>Pearly or waxy bump, or flat flesh-colored / brown scar-like lesion</li>
+                  <li>Bleeding or scabbing sore that heals and returns repeatedly</li>
+                  <li>Pink growth with raised edges and a crusted center</li>
+                  <li>Firm red nodule, or flat lesion with a scaly, crusted surface</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Treatment & Handling</div>
+                <ul class="dc-list treatment">
+                  <li>⚠️ IMMEDIATELY consult an oncologist or specialist dermatologist</li>
+                  <li>Surgical excision — Mohs surgery for precise margin control</li>
+                  <li>Radiation therapy or targeted systemic drug therapy</li>
+                  <li>Regular 3–6 month follow-ups after treatment completion</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="dc-lang-sec" id="carcinoma-id">
+            <div class="dc-section">
+              <div class="dc-section-title">Gambaran Umum</div>
+              <p class="dc-overview">Kanker kulit ganas yang berasal dari sel-sel kulit. Meliputi karsinoma sel basal
+                (paling umum) dan karsinoma sel skuamosa. <strong style="color:#dc2626">Memerlukan penanganan medis
+                  segera — jangan ditunda.</strong></p>
+            </div>
+            <button class="dc-expand" onclick="toggleDetail(this)">
+              <span>Tampilkan Gejala & Penanganan</span>
+              <span class="dc-expand-icon">▼</span>
+            </button>
+            <div class="dc-detail">
+              <div class="dc-section">
+                <div class="dc-section-title">Gejala</div>
+                <ul class="dc-list symptom">
+                  <li>Benjolan seperti mutiara atau lilin, atau lesi datar seperti bekas luka coklat</li>
+                  <li>Luka berdarah atau berkrusta yang sembuh lalu muncul kembali berulang</li>
+                  <li>Pertumbuhan merah muda dengan tepi meninggi dan pusat berkrusta</li>
+                  <li>Nodul merah keras, atau lesi datar dengan permukaan bersisik dan berkrusta</li>
+                </ul>
+              </div>
+              <div class="dc-section">
+                <div class="dc-section-title">Penanganan & Pengobatan</div>
+                <ul class="dc-list treatment">
+                  <li>⚠️ SEGERA konsultasikan ke dokter onkologi atau dermatologi spesialis</li>
+                  <li>Eksisi bedah — operasi Mohs untuk kontrol margin yang presisi</li>
+                  <li>Terapi radiasi atau terapi obat sistemik bertarget</li>
+                  <li>Kontrol rutin setiap 3–6 bulan setelah selesai pengobatan</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end grid -->
+
+    <div class="disclaimer">
+      ⚕️ <strong>Medical Disclaimer:</strong> This guide is for educational reference only and does not replace
+      professional medical advice or diagnosis.
+      Always consult a licensed dermatologist or physician for proper evaluation and treatment planning.<br>
+      <span style="color:var(--teal-1)">Panduan ini hanya untuk referensi edukasi dan tidak menggantikan saran atau
+        diagnosis medis profesional. Selalu konsultasikan ke dokter kulit berlisensi.</span>
+    </div>
+
+  </div>
+
+  <script>
+    function filterCards(risk, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.dc').forEach(card => {
+        if (risk === 'all' || card.dataset.risk === risk) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchDcLang(btn, cls, lang) {
+      const card = btn.closest('.dc-body');
+      card.querySelectorAll('.dc-tab').forEach(b => b.classList.remove('active'));
+      card.querySelectorAll('.dc-lang-sec').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(cls + '-' + lang).classList.add('active');
+    }
+
+    function toggleDetail(btn) {
+      const detail = btn.nextElementSibling;
+      const isOpen = detail.classList.contains('open');
+      detail.classList.toggle('open', !isOpen);
+      btn.classList.toggle('open', !isOpen);
+      btn.querySelector('span:first-child').textContent = isOpen
+        ? (btn.closest('.dc-lang-sec').id.endsWith('-id') ? 'Tampilkan Gejala & Penanganan' : 'Show Symptoms & Treatment')
+        : (btn.closest('.dc-lang-sec').id.endsWith('-id') ? 'Sembunyikan Detail' : 'Hide Details');
+    }
+  </script>
+</body>
+
+</html>
